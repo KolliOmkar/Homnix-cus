@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Homnix</title>
+
+  <style>
+
+    body{
+      margin:0;
+      font-family:Arial;
+      background:#f5f3ff;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    /* SPLASH */
+
+    #splash{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(180deg,#7c3aed,#ffffff);
+      color:white;
+    }
+
+    #splash h1{
+      font-size:58px;
+      margin:0;
+      letter-spacing:2px;
+    }
+
+    #splash p{
+      color:#eee;
+      margin-top:10px;
+    }
+
+    /* LOGIN */
+
+    #login{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      background:white;
+    }
+
+    #login h2{
+      color:#7c3aed;
+    }
+
+    input, textarea{
+
+      width:90%;
+      max-width:350px;
+
+      padding:16px;
+
+      margin-top:16px;
+
+      border-radius:16px;
+
+      border:1px solid #ddd;
+
+      font-size:16px;
+    }
+
+    button{
+
+      background:#7c3aed;
+
+      color:white;
+
+      border:none;
+
+      padding:16px 24px;
+
+      border-radius:16px;
+
+      margin-top:16px;
+
+      font-size:16px;
+    }
+
+    /* HOME */
+
+    #home{
+      padding-bottom:80px;
+    }
+
+    .topbar{
+
+      display:flex;
+
+      justify-content:space-between;
+
+      align-items:center;
+
+      padding:20px;
+
+      background:white;
+    }
+
+    .logo{
+      font-size:28px;
+      color:#7c3aed;
+      font-weight:bold;
+    }
+
+    .profile{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      background:#ede9fe;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:22px;
+    }
+
+    .hero{
+
+      padding:20px;
+
+      color:white;
+
+      background:linear-gradient(135deg,#7c3aed,#a855f7);
+
+      border-radius:0 0 30px 30px;
+    }
+
+    .hero h2{
+      margin:0;
+      font-size:30px;
+    }
+
+    .services{
+
+      display:grid;
+
+      grid-template-columns:1fr 1fr;
+
+      gap:16px;
+
+      padding:20px;
+    }
+
+    .card{
+
+      background:white;
+
+      border-radius:24px;
+
+      padding:28px;
+
+      text-align:center;
+
+      box-shadow:0 4px 20px rgba(0,0,0,0.05);
+
+      font-weight:bold;
+    }
+
+    .booking{
+
+      background:white;
+
+      margin:20px;
+
+      padding:20px;
+
+      border-radius:24px;
+
+      box-shadow:0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .booking h3{
+      margin-top:0;
+      color:#7c3aed;
+    }
+
+    .status{
+
+      background:#ede9fe;
+
+      margin-top:20px;
+
+      padding:16px;
+
+      border-radius:16px;
+
+      color:#5b21b6;
+    }
+
+    .history{
+
+      margin:20px;
+
+      background:white;
+
+      padding:20px;
+
+      border-radius:24px;
+
+      box-shadow:0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .history-item{
+
+      padding:14px;
+
+      background:#f5f3ff;
+
+      border-radius:14px;
+
+      margin-top:12px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- SPLASH -->
+
+  <div id="splash">
+
+    <h1>HOMNIX</h1>
+
+    <p>2025</p>
+
+  </div>
+
+  <!-- LOGIN -->
+
+  <div id="login" class="hidden">
+
+    <h2>Welcome to Homnix</h2>
+
+    <input type="text" placeholder="Enter Mobile Number"/>
+
+    <button onclick="showHome()">
+      Send OTP
+    </button>
+
+  </div>
+
+  <!-- HOME -->
+
+  <div id="home" class="hidden">
+
+    <div class="topbar">
+
+      <div class="logo">
+        HOMNIX
+      </div>
+
+      <div class="profile">
+        👤
+      </div>
+
+    </div>
+
+    <div class="hero">
+
+      <h2>Home Services In Minutes</h2>
+
+      <p>Cleaning • Plumbing • Electrician • Painting</p>
+
+    </div>
+
+    <!-- SERVICES -->
+
+    <div class="services">
+
+      <div class="card">🧹 Cleaning</div>
+
+      <div class="card">🚿 Plumbing</div>
+
+      <div class="card">💡 Electrician</div>
+
+      <div class="card">🎨 Painting</div>
+
+    </div>
+
+    <!-- BOOKING -->
+
+    <div class="booking">
+
+      <h3>Book Service</h3>
+
+      <button onclick="getLocation()">
+        Use Current Location
+      </button>
+
+      <input
+        type="text"
+        id="location"
+        placeholder="Enter Address"
+      />
+
+      <textarea
+        rows="5"
+        placeholder="Describe your issue"
+      ></textarea>
+
+      <button onclick="bookService()">
+        Confirm Booking
+      </button>
+
+      <div
+        class="status hidden"
+        id="bookingStatus"
+      >
+        ✅ Professional will contact you shortly
+      </div>
+
+    </div>
+
+    <!-- BOOKING HISTORY -->
+
+    <div class="history">
+
+      <h3>Booking History</h3>
+
+      <div class="history-item">
+        Cleaning - Completed ⭐⭐⭐⭐⭐
+      </div>
+
+      <div class="history-item">
+        Plumbing - Professional On The Way
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    /* SPLASH */
+
+    setTimeout(() => {
+
+      document.getElementById("splash").style.display = "none";
+
+      document.getElementById("login").classList.remove("hidden");
+
+    }, 2000);
+
+    /* LOGIN */
+
+    function showHome(){
+
+      document.getElementById("login").style.display = "none";
+
+      document.getElementById("home").classList.remove("hidden");
+
+    }
+
+    /* LOCATION */
+
+    function getLocation(){
+
+      if(navigator.geolocation){
+
+        navigator.geolocation.getCurrentPosition(
+
+          function(position){
+
+            document.getElementById("location").value =
+              position.coords.latitude +
+              ", " +
+              position.coords.longitude;
+
+          },
+
+          function(){
+
+            alert("Location permission denied");
+
+          }
+
+        );
+
+      }else{
+
+        alert("Geolocation not supported");
+
+      }
+
+    }
+
+    /* BOOKING */
+
+    function bookService(){
+
+      document
+        .getElementById("bookingStatus")
+        .classList
+        .remove("hidden");
+
+    }
+
+  </script>
+
+</body>
+</html>
